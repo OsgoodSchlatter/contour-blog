@@ -33,31 +33,52 @@ export const products: Product[] = [
   },
 ];
 
+
 export const dates: DateItem[] = [
+  
   {
-    date: "18 SEP 2026",
-    city: "Rennes",
-    venue: "La Nouvelle Vague",
-    country: "FR",
-    ticketUrl: "#"
-  },
-  {
-    date: "03 OCT 2026",
+    date: "2027-01-03",
     city: "Paris",
     venue: "Le Supersonic",
     country: "FR",
     ticketUrl: "#"
   },
+  
+  
   {
-    date: "21 NOV 2026",
-    city: "Nantes",
-    venue: "Stereolux",
+    date: "2025-10-25",
+    city: "Paris",
+    venue: "Les Disquaires",
     country: "FR",
     ticketUrl: "#"
-  }
+  },
+  {
+    date: "2025-06-21",
+    city: "Paris",
+    venue: "Vavin",
+    country: "FR",
+    ticketUrl: "#"
+  },
+  {
+    date: "2025-06-15",
+    city: "Paris",
+    venue: "Les Disquaires",
+    country: "FR",
+    ticketUrl: "#"
+  },
+  {
+    date: "2025-05-25",
+    city: "Nantes",
+    venue: "Le Cargo",
+    country: "FR",
+    ticketUrl: "#"
+  },
 ];
 
 export const galleryImages = [
+  { src: "/images/2026-08-30-anna.JPG", alt: "Anna" },
+  { src: "/images/2026-08-30-mart_leo.JPG", alt: "Contour crowd" },
+  { src: "/images/2026-08-30-WP.JPG", alt: "Contour crowd" },
   { src: "/images/anna.jpg", alt: "Contour live" },
   { src: "/images/antoine.jpg", alt: "Contour backstage" },
   { src: "/images/contour_off.jpg", alt: "Contour portrait" },

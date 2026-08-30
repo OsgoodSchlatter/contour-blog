@@ -105,6 +105,8 @@ async function buyProduct(priceId: string) {
   window.location.href = data.url;
 }
 
+
+
 function Shop() {
   return (
     <main>
@@ -166,14 +168,31 @@ function Gallery() {
   );
 }
 
+function formatDate(date:string) {
+  return new Date(date).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function toDateString(date:any) {
+  const d = new Date(date);
+
+  return d.toISOString().split("T")[0];
+}
+
 function Dates() {
+  const today = new Date();
+  const todayFormat = toDateString(today);
+  
   return (
     <main>
       <PageIntro kicker="LIVE" title="Upcoming Dates" text="Come make some noise with us." />
       <section className="dates-list">
-        {dates.map((show) => (
+        {dates.filter((e) =>  e.date >= todayFormat).map((show) => (
           <article className="date-row" key={`${show.date}-${show.city}`}>
-            <div className="date-date">{show.date}</div>
+            <div className="date-date">{formatDate(show.date)}</div>
             <div className="date-place">
               <strong>{show.city}, {show.country}</strong>
               <span>{show.venue}</span>
@@ -188,7 +207,7 @@ function Dates() {
       </section>
       <PageIntro kicker="LIVE" title="Past dates" text="Vous y étiez j'espère  ?" />
       <section className="dates-list">
-        {dates.map((show) => (
+        {dates.filter((e) => e.date < todayFormat).map((show) => (
           <article className="date-row" key={`${show.date}-${show.city}`}>
             <div className="date-date">{show.date}</div>
             <div className="date-place">
@@ -196,9 +215,10 @@ function Dates() {
               <span>{show.venue}</span>
             </div>
             {show.ticketUrl && (
-              <a className="date-ticket" href={show.ticketUrl} target="_blank" rel="noreferrer">
-                Tickets <ArrowUpRight size={17} />
-              </a>
+              <Link className="text-link" to="/gallery">Photos <ArrowUpRight size={17} /></Link>
+              // <a className="date-ticket" href={show.ticketUrl} target="_blank" rel="noreferrer">
+              //   Photo <ArrowUpRight size={17} />
+              // </a>
             )}
           </article>
         ))}
@@ -223,11 +243,11 @@ function Contact() {
       <section className="contact-layout">
         <div className="contact-card">
           <span>GENERAL</span>
-          <a href="mailto:contact@contour-band.com">contact@contour-band.com</a>
+          <a href="mailto:contourkillerparty@gmail.com">contourkillerparty@gmail.com</a>
         </div>
         <div className="contact-card">
           <span>BOOKING</span>
-          <a href="mailto:booking@contour-band.com">booking@contour-band.com</a>
+          <a href="mailto:contourkillerparty@gmail.com">contourkillerparty@gmail.com</a>
         </div>
         <div className="contact-card">
           <span>INSTAGRAM</span>
