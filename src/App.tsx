@@ -56,7 +56,7 @@ function Home() {
         <div className="hero-image" />
         <div className="hero-overlay" />
         <div className="hero-content">
-          <h1 className="font">CONTOUR</h1>
+          <div className="font">CONTOUR</div>
           <p className="hero-subtitle">Le groupe préféré de ton groupe préféré</p>
           <div className="hero-actions">
             <Link className="button button-light" to="/dates">Upcoming dates <ArrowUpRight size={17} /></Link>
